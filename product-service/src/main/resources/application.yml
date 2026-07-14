@@ -1,0 +1,37 @@
+jwt:
+    expiration: 86400000
+    secret: yourSuperSecretKeyThatIsVeryLongAtLeast64Characters1234567890ABCDEF
+logging:
+    level:
+        com:
+            medical:
+                service: TRACE
+        org:
+            hibernate:
+                SQL: DEBUG
+                type:
+                    descriptor:
+                        sql: TRACE
+        root: INFO
+server:
+    port: 8080
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+spring:
+    application:
+        name: product-service
+    datasource:
+        driver-class-name: org.postgresql.Driver
+        password: 12345
+        url: jdbc:postgresql://localhost:5432/inventory_db
+        username: postgres
+    jpa:
+        database-platform: org.hibernate.dialect.PostgreSQLDialect
+        hibernate:
+            ddl-auto: update
+        properties:
+            hibernate:
+                format_sql: true
+        show-sql: true
