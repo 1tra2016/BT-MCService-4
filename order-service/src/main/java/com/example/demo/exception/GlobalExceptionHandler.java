@@ -9,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -59,11 +60,26 @@ public class GlobalExceptionHandler {
         return ApiResponse.error(500,null, ex.getMessage());
     }
 
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<ApiResponse<Object>> handleResponseStatusException(
+            ResponseStatusException ex) {
+
+        ApiResponse<Object> response = ApiResponse.error(
+                ex.getStatusCode().value(),
+                null,
+                ex.getReason()
+        );
+
+        return ResponseEntity
+                .status(ex.getStatusCode())
+                .body(response);
+    }
+
     // ===== CATCH ALL =====
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public ApiResponse<Object> handleException(Exception e) {
         log.error("Lỗi hệ thống xảy ra: ", e);
-        return ApiResponse.error(500, null,"Chịu chết" + e.getMessage());
+        return ApiResponse.error(500, null,"Chịu chết: " + e.getMessage());
     }
 }
